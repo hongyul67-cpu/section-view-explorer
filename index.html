@@ -9,10 +9,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   :root{
-    --bg:#0E1B2A; --panel:#14263B; --line:#26425E;
-    --cyan:#5BC8DE; --brass:#E8A13A; --ink:#DCE7F0; --muted:#7E94A8;
-    --green:#5BD6A0; --red:#E2796F; --paper:#F4EFE0; --paper-ink:#1C3247; --material:#E7DEC6;
-    --proj:#2F7DB5;
+    --bg:#f6f7fb; --panel:#ffffff; --line:#e8ebf2;
+    --cyan:#2398b0; --brass:#c47d17; --ink:#2b2f3a; --muted:#5f667a;
+    --green:#29a26d; --red:#df695e; --paper:#ffffff; --paper-ink:#1c3247; --material:#e7dec6;
+    --proj:#2f7db5;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
@@ -28,7 +28,7 @@
   .watermark{
     position:fixed;top:5px;left:50%;transform:translateX(-50%);
     font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.32em;
-    color:rgba(220,231,240,.16);pointer-events:none;z-index:80;text-transform:uppercase;
+    color:rgba(34,59,80,.16);pointer-events:none;z-index:80;text-transform:uppercase;
   }
 
   header{padding:14px 20px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
@@ -47,7 +47,7 @@
   #gl:active{cursor:grabbing}
   .hint3d{position:absolute;left:14px;bottom:12px;right:14px;pointer-events:none;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
   .hint3d b{color:var(--cyan);font-weight:600}
-  .mystery-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(14,27,42,.86);text-align:center;font-size:13px;padding:0 24px}
+  .mystery-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(239,244,249,.86);text-align:center;font-size:13px;padding:0 24px}
   .mystery-overlay b{font-size:16px;color:var(--cyan)}
   .mystery-overlay span{color:var(--muted);max-width:280px}
   .mystery-overlay.hidden{display:none}
@@ -56,15 +56,15 @@
 
   .tabs{display:flex;flex-wrap:wrap;gap:6px}
   .tab{flex:1 1 120px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 8px;border-radius:4px;cursor:pointer;font-size:12.5px;font-weight:600;transition:.15s}
-  .tab[aria-pressed="true"]{background:var(--cyan);color:#06141f;border-color:var(--cyan)}
+  .tab[aria-pressed="true"]{background:var(--cyan);color:#f2f7fa;border-color:var(--cyan)}
   .tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 
   /* 단면도 종류 토글(자유 탐색) */
-  .viewRow{display:flex;align-items:center;gap:8px;background:#0f2032;border:1px solid var(--line);border-radius:6px;padding:8px 10px;flex-wrap:wrap}
+  .viewRow{display:flex;align-items:center;gap:8px;background:#edf3f8;border:1px solid var(--line);border-radius:6px;padding:8px 10px;flex-wrap:wrap}
   .viewRow .axisLabel{font-size:11px;color:var(--muted);letter-spacing:.08em;flex:none}
   .viewBtns{display:flex;gap:5px;flex-wrap:wrap}
   .viewBtn{background:transparent;border:1px solid var(--line);color:var(--ink);padding:6px 9px;border-radius:4px;cursor:pointer;font-weight:600;font-size:11.5px}
-  .viewBtn[aria-pressed="true"]{background:var(--proj);color:#04121c;border-color:var(--proj)}
+  .viewBtn[aria-pressed="true"]{background:var(--proj);color:#f3f8fb;border-color:var(--proj)}
   .viewBtn:disabled{opacity:.32;cursor:default}
   .viewDesc{flex-basis:100%;font-size:11px;color:var(--muted);line-height:1.35}
   /* 그림(figs.js) — 종류 설명 옆 🖼️ 단추 · 학습 포인트 밑 그림 모음 */
@@ -92,11 +92,11 @@
   .typechoice:disabled{cursor:default}
   .typechoice:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 
-  .axisRow{display:flex;align-items:center;gap:8px;background:#0f2032;border:1px solid var(--line);border-radius:6px;padding:8px 10px;flex-wrap:wrap}
+  .axisRow{display:flex;align-items:center;gap:8px;background:#edf3f8;border:1px solid var(--line);border-radius:6px;padding:8px 10px;flex-wrap:wrap}
   .axisRow .axisLabel{font-size:11px;color:var(--muted);letter-spacing:.08em;flex:none}
   .axisBtns{display:flex;gap:5px;flex:none}
   .axisBtn{background:transparent;border:1px solid var(--line);color:var(--ink);width:30px;height:26px;border-radius:4px;cursor:pointer;font-weight:700;font-size:12.5px}
-  .axisBtn[aria-pressed="true"]{background:var(--brass);color:#241a06;border-color:var(--brass)}
+  .axisBtn[aria-pressed="true"]{background:var(--brass);color:#faf7f2;border-color:var(--brass)}
   .axisDesc{font-size:11.5px;color:var(--muted);margin-left:auto;text-align:right}
 
   .partrow{display:flex;flex-direction:column;gap:9px}
@@ -120,8 +120,8 @@
 
   .control label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
   input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line),#33536f);outline:none}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--brass);border:3px solid #2a2113;cursor:pointer;box-shadow:0 1px 4px #0008}
-  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brass);border:3px solid #2a2113;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--brass);border:3px solid #f8f4ef;cursor:pointer;box-shadow:0 1px 4px #0008}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brass);border:3px solid #f8f4ef;cursor:pointer}
   input[type=range]:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 
   .panel{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
@@ -136,7 +136,7 @@
   .scorebar b{color:var(--ink)}
   .toast{font-size:13px;font-weight:600;min-height:18px}
   .toast.ok{color:var(--green)} .toast.go{color:var(--brass)}
-  .btn{background:var(--cyan);color:#06141f;border:none;border-radius:5px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px}
+  .btn{background:var(--cyan);color:#f2f7fa;border:none;border-radius:5px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px}
   .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
   .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
@@ -175,6 +175,26 @@
     .deck{padding:13px;gap:11px}
     footer{font-size:11px;padding:8px 14px}
   }
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
+  /* 수업 슬라이드 칠판은 예전 어두운 변수 그대로 */
+  #bp,#bp-menu,.bp-ov{--bg:#0E1B2A;--panel:#14263B;--line:#26425E;--cyan:#5BC8DE;--brass:#E8A13A;--ink:#DCE7F0;--muted:#7E94A8;--green:#5BD6A0;--red:#E2796F;--paper:#F4EFE0;--paper-ink:#1C3247;--material:#E7DEC6;--proj:#2F7DB5}
 </style>
 </head>
 <body>
@@ -635,7 +655,7 @@
   const glCanvas=document.getElementById("gl");
   const renderer=new THREE.WebGLRenderer({canvas:glCanvas,antialias:true});
   renderer.localClippingEnabled=true;      // 절단면에서 실제로 잘라내기 위해
-  renderer.setClearColor(0x0E1B2A,1);
+  renderer.setClearColor(0xEEF3FA,1);   /* 밝은 화면 (2026-12-08) */
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
   let camDist=9;
@@ -645,7 +665,7 @@
 
   /* 모델 뒤 모눈 배경. 배경이 민무늬 남색이면 뚫린 구멍이 '어둡게 칠한 원'으로 보여서,
      구멍 너머로 모눈이 이어져 보이게 해 정말 뚫렸다는 것을 알린다. */
-  const backGrid=new THREE.GridHelper(60,150,0x3A6A8E,0x3A6A8E);
+  const backGrid=new THREE.GridHelper(60,150,0xC5D3E4,0xC5D3E4);
   backGrid.rotation.x=Math.PI/2; backGrid.position.z=-7;
   scene.add(backGrid);
 
@@ -663,12 +683,12 @@
   function matBody(){ return new THREE.MeshStandardMaterial({
     color:0x9DB4C8, roughness:.85, metalness:.05,
     side:THREE.DoubleSide, clippingPlanes:CLIP, clipIntersection:false}); }
-  function matEdge(){ return new THREE.LineBasicMaterial({color:0x7FB6CC, clippingPlanes:CLIP}); }
+  function matEdge(){ return new THREE.LineBasicMaterial({color:0x4E7894, clippingPlanes:CLIP}); }
   /* 구멍 안쪽 벽. 전에는 배경과 비슷한 어두운 남색이라 구멍이 '검게 칠한 원'처럼 막혀 보였다.
      본체와 확실히 다른 밝은 청록으로 칠하고 스스로 빛나게 해서, 뚫린 굴로 읽히게 한다. */
   function matBore(){ return new THREE.MeshStandardMaterial({
     color:0x2FC9DE, emissive:0x0E6F80, side:THREE.DoubleSide, roughness:.6, clippingPlanes:CLIP}); }
-  function matRim(){ return new THREE.LineBasicMaterial({color:0x5BC8DE, clippingPlanes:CLIP}); }
+  function matRim(){ return new THREE.LineBasicMaterial({color:0x1D8FA8, clippingPlanes:CLIP}); }
 
   function clearGroup(g){
     while(g.children.length){
